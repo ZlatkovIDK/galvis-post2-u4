@@ -42,11 +42,11 @@ function limpiarTodo() {
 function validarNombre() {
   const campo = document.querySelector("#nombre");
  
-  if (campo.validity.valueMissing) {
+  if(campo.validity.valueMissing) {
     mostrarError("nombre", "El nombre es obligatorio.");
     return false;
   }
-  if (campo.validity.tooShort) {
+  if(campo.validity.tooShort) {
     mostrarError("nombre", `El nombre debe tener al menos ${campo.minLength} caracteres.`);
     return false;
   }
@@ -59,11 +59,11 @@ function validarNombre() {
 function validarEmail() {
   const campo = document.querySelector("#email");
  
-  if (campo.validity.valueMissing) {
+  if(campo.validity.valueMissing) {
     mostrarError("email", "El correo es obligatorio.");
     return false;
   }
-  if (campo.validity.typeMismatch) {
+  if(campo.validity.typeMismatch) {
     mostrarError("email", "El formato del correo no es válido.");
     return false;
   }
@@ -79,18 +79,18 @@ function validarEmail() {
 function validarPassword() {
   const campo = document.querySelector("#password");
  
-  if (campo.validity.valueMissing) {
+  if(campo.validity.valueMissing) {
     mostrarError("password", "La contraseña es obligatoria.");
     return false;
   }
-  if (campo.validity.tooShort) {
+  if(campo.validity.tooShort) {
     mostrarError("password", "La contraseña debe tener al menos 8 caracteres.");
     return false;
   }
  
   // Validación manual con expresión regular: 1 mayúscula + 1 dígito
   const regex = /^(?=.*[A-Z])(?=.*\d).+$/;
-  if (!regex.test(campo.value)) {
+  if(!regex.test(campo.value)) {
     mostrarError("password", "Debe incluir al menos una mayúscula y un número.");
     return false;
   }
@@ -104,11 +104,11 @@ function validarConfirmar() {
   const password = document.querySelector("#password").value;
   const confirmar = document.querySelector("#confirmar").value;
  
-  if (!confirmar) {
+  if(!confirmar) {
     mostrarError("confirmar", "La confirmación es obligatoria.");
     return false;
   }
-  if (password !== confirmar) {
+  if(password !== confirmar) {
     mostrarError("confirmar", "Las contraseñas no coinciden.");
     return false;
   }
@@ -125,11 +125,11 @@ function validarTelefono() {
   const campo = document.querySelector("#telefono");
  
   // Campo opcional: vacío = válido
-  if (!campo.value.trim()) {
+  if(!campo.value.trim()) {
     limpiarError("telefono");
     return true;
   }
-  if (campo.validity.patternMismatch) {
+  if(campo.validity.patternMismatch) {
     mostrarError("telefono", "Solo dígitos, entre 7 y 15 caracteres.");
     return false;
   }
@@ -137,3 +137,20 @@ function validarTelefono() {
   limpiarError("telefono");
   return true;
 }
+
+// ─── Validación en tiempo real (blur por campo) ─────────────────────────
+document.querySelector("#nombre") .addEventListener("blur",
+validarNombre);
+document.querySelector("#email") .addEventListener("blur",
+validarEmail);
+document.querySelector("#password") .addEventListener("blur",
+validarPassword);
+document.querySelector("#confirmar").addEventListener("blur",
+validarConfirmar);
+document.querySelector("#telefono") .addEventListener("blur",
+validarTelefono);
+// Limpiar error al comenzar a escribir
+document.querySelector("#confirmar").addEventListener("input", () => {
+ if (document.querySelector("#confirmar").value)
+limpiarError("confirmar");
+});
