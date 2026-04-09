@@ -1,0 +1,176 @@
+/* ============================================================
+   CSS — Formulario de Registro con Validación | U4 Post-Contenido 2
+   ============================================================ */
+
+/* --- Variables --- */
+:root {
+  --fondo: #f0ede8;
+  --blanco: #ffffff;
+  --texto: #1a1a2e;
+  --gris: #6b6b7b;
+  --borde: #d0ccc4;
+
+  --valido:   #2e7d32;
+  --invalido: #c62828;
+  --exito-bg: #e8f5e9;
+
+  --radio: 10px;
+  --sombra: 0 6px 28px rgba(0,0,0,0.09);
+}
+
+/* --- Reset básico --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Georgia', serif;
+  background-color: var(--fondo);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* --- Contenedor del formulario --- */
+.contenedor {
+  background: var(--blanco);
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+  padding: 44px 40px 36px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.contenedor h1 {
+  font-size: 1.7rem;
+  color: var(--texto);
+  margin-bottom: 32px;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+/* --- Grupo de campo --- */
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--texto);
+  letter-spacing: 0.3px;
+}
+
+.opcional {
+  font-weight: 400;
+  color: var(--gris);
+  font-style: italic;
+}
+
+/* --- Inputs --- */
+input {
+  padding: 11px 14px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio);
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: var(--fondo);
+  color: var(--texto);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  border-color: #3a86ff;
+  box-shadow: 0 0 0 3px rgba(58,134,255,0.12);
+  background: var(--blanco);
+}
+
+/* Estados de validación */
+input.valido {
+  border-color: var(--valido);
+  background: #f1f8f1;
+}
+
+input.invalido {
+  border-color: var(--invalido);
+  background: #fdf1f1;
+}
+
+/* --- Mensajes de error --- */
+.msg-error {
+  font-size: 0.78rem;
+  color: var(--invalido);
+  min-height: 16px;
+  display: none;           /* oculto por defecto */
+  align-items: center;
+  gap: 4px;
+}
+
+.msg-error::before {
+  content: "⚠ ";
+}
+
+.msg-error.visible {
+  display: flex;
+}
+
+/* --- Indicador de fortaleza (Paso 6) --- */
+#fortaleza {
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  margin-top: 2px;
+  transition: color 0.3s;
+}
+
+/* --- Botón submit --- */
+#btn-registrar {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  background-color: var(--texto);
+  color: var(--blanco);
+  border: none;
+  border-radius: var(--radio);
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#btn-registrar:hover  { background: #3a86ff; transform: translateY(-1px); }
+#btn-registrar:active { transform: translateY(0); }
+
+/* --- Mensaje de éxito --- */
+#mensaje-exito {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radio);
+  background: var(--exito-bg);
+  color: var(--valido);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: center;
+  border: 1.5px solid #a5d6a7;
+  animation: aparecerExito 0.3s ease;
+}
+
+@keyframes aparecerExito {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.oculto  { display: none !important; }
+.visible { display: block !important; }
+
+/* --- Responsive --- */
+@media (max-width: 520px) {
+  .contenedor { padding: 32px 20px 28px; }
+  .contenedor h1 { font-size: 1.4rem; }
+}

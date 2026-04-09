@@ -174,7 +174,7 @@ form.addEventListener("submit", (e) => {
   // every() devuelve true solo si TODOS los valores son true
   const todoValido = resultados.every(r => r === true);
  
-  if (todoValido) {
+  if(todoValido) {
     // Mostrar mensaje de éxito
     const mensajeExito = document.querySelector("#mensaje-exito");
     mensajeExito.classList.remove("oculto");
@@ -189,12 +189,52 @@ form.addEventListener("submit", (e) => {
  
       // Quitar indicador de fortaleza
       const indicador = document.querySelector("#fortaleza");
-      if (indicador) indicador.textContent = "";
+      if(indicador) indicador.textContent = "";
     }, 2000);
  
   } else {
     // Mover el foco al primer campo con error para accesibilidad
     const primerInvalido = form.querySelector(".invalido");
-    if (primerInvalido) primerInvalido.focus();
+    if(primerInvalido) primerInvalido.focus();
   }
 });
+
+// ─── PASO 6: Indicador de fortaleza de contraseña ───────────────────────────
+ 
+/**
+ * Evalúa la fortaleza de una contraseña según 4 criterios:
+ * longitud ≥8, mayúscula, dígito, carácter especial.
+ * @param {string} valor - Valor actual del input contraseña
+ * @returns {{ nivel: string, color: string, puntos: number }}
+ */
+function evaluarFortaleza(valor) {
+  let puntos = 0;
+  if(valor.length >= 8)              puntos++; // longitud mínima
+  if(/[A-Z]/.test(valor))            puntos++; // al menos una mayúscula
+  if(/[0-9]/.test(valor))            puntos++; // al menos un número
+  if(/[^A-Za-z0-9]/.test(valor))     puntos++; // carácter especial
+ 
+  const niveles = ["", "Débil", "Regular", "Buena", "Fuerte"];
+  const colores = ["", "#c62828", "#f57f17", "#1565c0", "#2e7d32"];
+ 
+  return { nivel: niveles[puntos], color: colores[puntos], puntos };
+}
+ 
+const campoPassword = document.querySelector("#password");
+ 
+campoPassword.addEventListener("input", () => {
+  const { nivel, color, puntos } = evaluarFortaleza(campoPassword.value);
+ 
+  // Crear el indicador si aún no existe en el DOM
+  let indicador = document.querySelector("#fortaleza");
+  if(!indicador) {
+    indicador = document.createElement("span");
+    indicador.id = "fortaleza";
+    // Insertar justo después del input (antes del span de error)
+    campoPassword.insertAdjacentElement("afterend", indicador);
+  }
+ 
+  indicador.textContent  = puntos > 0 ? `Contraseña: ${nivel}` : "";
+  indicador.style.color  = color;
+});
+ 
